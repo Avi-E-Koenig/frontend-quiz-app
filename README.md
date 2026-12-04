@@ -1,24 +1,31 @@
-# Frontend Mentor - Frontend quiz app
+# Frontend Mentor - Frontend quiz app solution
 
-![Design preview for the Frontend quiz app coding challenge](./preview.jpg)
+This is a solution to the [Frontend quiz app challenge on Frontend Mentor](https://www.frontendmentor.io/challenges/frontend-quiz-app-BE7xkzXQnU). Frontend Mentor challenges help you improve your coding skills by building realistic projects.
 
-## Welcome! 👋
+## Table of contents
 
-Thanks for purchasing this premium Frontend Mentor coding challenge.
+- [Overview](#overview)
+  - [The challenge](#the-challenge)
+  - [Screenshot](#screenshot)
+  - [Links](#links)
+- [My process](#my-process)
+  - [Built with](#built-with)
+  - [Running it locally](#running-it-locally)
+  - [Decisions the design left open](#decisions-the-design-left-open)
+  - [What I learned](#what-i-learned)
+  - [What tripped me up](#what-tripped-me-up)
+  - [Known trade-offs](#known-trade-offs)
+  - [Continued development](#continued-development)
+  - [AI Collaboration](#ai-collaboration)
+- [Author](#author)
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects. These premium challenges are perfect portfolio pieces, so please feel free to use what you create in your portfolio to show others.
+## Overview
 
-**To do this challenge, you need a strong understanding of HTML, CSS, and JavaScript.**
+A quiz on HTML, CSS, JavaScript or Accessibility: ten questions, four answers each, feedback after every answer and a score at the end. It has a light and a dark theme.
 
-## The challenge
+### The challenge
 
-Your challenge is to build out this quiz app and get it looking as close to the design as possible.
-
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
-
-We provide the data in a local `data.json` file, so use that to populate the content for the quizzes.
-
-Your users should be able to:
+Users should be able to:
 
 - Select a quiz subject
 - Select a single answer from each question from a choice of four
@@ -32,83 +39,126 @@ Your users should be able to:
 - Navigate the entire app only using their keyboard
 - **Bonus**: Change the app's theme between light and dark
 
-### Want some support on the challenge?
+### Screenshot
 
-[Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+![Quiz app at desktop width: an Accessibility question answered wrongly, with the right answer marked](./screenshot.jpg)
 
-## Where to find everything
+### Links
 
-Your task is to build out the project to the design file provided. You can download the Figma design file on the platform. **Please be sure not to share it with anyone else.** The design download comes with a `README.md` file as well to help you get set up.
+- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Repository URL: [github.com/Avi-E-Koenig/frontend-quiz-app](https://github.com/Avi-E-Koenig/frontend-quiz-app)
+- Live Site URL: [avi-e-koenig.github.io/frontend-quiz-app](https://avi-e-koenig.github.io/frontend-quiz-app/)
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized. Some are reusable at multiple screen sizes. So if you don't see an image in a specific folder, it will typically be in another folder for that page.
+## My process
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself.
+Colours, type, spacing and every answer state (default, hover and selected, correct, incorrect, revealed answer) come from the Figma file and its component sheet. The layout was compared with the Figma frames at 375px, 768px and 1440px, in both themes.
 
-The design system in the design file will give you more information about the various colors, fonts, and styles used in this project. Our fonts always come from [Google Fonts](https://fonts.google.com/).
+### Built with
 
-## Using AI coding assistants
+- Semantic HTML5: one page with three screens shown and hidden with `hidden`; the answers are a `<form>` with native radio buttons in a `<fieldset>`; a native `<progress>` bar
+- Sass (modules and tokens), with CSS custom properties for the two themes
+- TypeScript in strict mode, compiled to ES modules, with no framework
+- `fetch` for the supplied `data.json`
+- The self-hosted Rubik variable fonts from the starter files
+- Node's built-in test runner (`node:test`) for the quiz logic
+- GitHub Actions to build, test and deploy to GitHub Pages
 
-We've included two files to help you if you're using AI coding assistants (like Claude, GitHub Copilot, Cursor, etc.) while working on this challenge:
+### Running it locally
 
-- `AGENTS.md` - Contains detailed instructions for AI assistants on how to help you with this challenge. It's tailored to this challenge's difficulty level, so the AI will provide guidance appropriate to your learning stage—offering more support for beginner challenges and encouraging more independence on advanced ones.
-- `CLAUDE.md` - A pointer file that directs Claude-based tools to the AGENTS.md instructions.
+The compiled CSS and JS go to `build/`, which the supplied `.gitignore` already ignores, so build them first. The page loads ES modules and fetches `data.json`, which browsers block on `file://`, so it needs a local server:
 
-**How to use them:** You don't need to do anything! These files are automatically detected by most AI coding tools. The AI will read them and adjust its behavior to be a better learning partner—guiding you toward solutions rather than just giving you the answers.
+```bash
+npm ci
+npm run build
+npm run serve
+```
 
-**Note:** These files are designed to help you *learn*, not to do the work for you. The AI is instructed to ask questions, give hints, and explain concepts rather than writing complete solutions.
+`npm test` compiles the TypeScript and runs `tests/quiz.test.mjs`: 8 tests covering the real `data.json`, rejecting broken data, scoring right and wrong answers, ignoring a second submit, moving through to the end, and the theme choice. The deploy workflow runs them before publishing.
 
-## Building your project
+`npm run build` compiles `scss/main.scss` to `build/css/main.css`, and `src/*.ts` to `build/js/*.js` with `tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir build/js` (the same settings as `tsconfig.json`).
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+### Decisions the design left open
 
-1. Separate the `starter-code` from the rest of this project and rename it to something meaningful for you. Initialize the codebase as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/). **⚠️ IMPORTANT ⚠️: There are already a couple of `.gitignore` files in this project. Please do not remove them or change the content of the files. If you create a brand new project, please use the `.gitignore` files provided in your new codebase. This is to avoid the accidental upload of the Figma design file to GitHub. With these premium challenges, please be sure not to share the Figma design file in your GitHub repo. Thanks!**
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- **An answer can't be changed once submitted.** The radio buttons are disabled and focus moves to the button, which now reads "Next Question".
+- **The last question's button reads "See Results"**, since there is no next question.
+- **The error goes away as soon as an answer is picked.**
+- **Subject buttons get the answers' purple border on hover.** The Figma file shows no hover for them; this is the one hover I added.
+- **The theme follows the system setting** until the switch is used; the choice is then saved in `localStorage`. The dark colours apply from CSS before the script runs, so there is no flash of the light theme.
 
-## Deploying your project
+### What I learned
 
-As mentioned above, there are many ways to host your project for free. Our recommended hosts are:
+**Three files, three jobs.** `quiz.ts` holds the rules as pure functions: `startQuiz`, `submitAnswer` and `nextQuestion` take a state and return a new one, with a `phase` of `answering`, `answered` or `complete`. `view.ts` owns every element and only shows what it is told. `main.ts` connects them. The same form submit either submits the answer or moves on, depending on the phase:
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+```ts
+function handleQuestionSubmit(event: SubmitEvent): void {
+  event.preventDefault();
+  if (!state) return;
+  if (state.phase === "answering") handleSubmitAnswer(state);
+  else handleNext(state);
+}
+```
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://www.frontendmentor.io/guides/hosting-your-solution).
+**`textContent`, never `innerHTML`, for the questions.** Several answers in `data.json` are markup themselves, such as `<html>` or `<a>`. Inserted as HTML they would disappear or become real elements.
 
-## Create a custom `README.md`
+**Native radios do the keyboard work.** Arrow keys move between answers, Space picks one and Enter submits the form. The radio inputs are hidden visually but stay in the accessibility tree, and the card styles come from `:has()`:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+```scss
+.option:has(:checked) {
+  border-color: $purple-600;
+}
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+.option:has(:focus-visible) {
+  outline: 3px solid $purple-600;
+  outline-offset: 3px;
+}
+```
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+**Focus follows the screen.** When the screen changes, focus moves to its heading (`tabindex="-1"`), so a screen reader reads the new question and keyboard users continue from there. A visually hidden `role="status"` line announces "Correct!" or "Incorrect. The answer is …", since colour and icons alone don't say it.
 
-## Submitting your solution
+**Two themes without a flash.** The colours that change are custom properties. Dark applies when the switch says so, or when the system prefers dark and the user hasn't chosen light:
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://www.frontendmentor.io/guides/how-to-submit-solutions) for tips on how to do this.
+```scss
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+:root[data-theme="dark"] {
+  @include dark;
+}
+```
 
-**⚠️ IMPORTANT ⚠️: With these premium challenges, please be sure not to upload the Figma design file to GitHub when you're submitting to the platform and sharing it around. If you've created a brand new project, the easiest way to do that is to copy across the `.gitignore` provided in this starter project.**
+### What tripped me up
 
-## Sharing your solution
+- **The desktop column gap.** The question screen sets `gap: 32px` for its rows, and the `gap` shorthand quietly reset the 128px column gap from the shared screen layout. The options ended up next to the question text; comparing with the Figma frame showed it.
+- **`display: contents` and grid placement.** The answers, button and error sit in one wrapper so they read in order on mobile. On desktop the wrapper is `display: contents`, so its children become grid items, but a `.screen > *` selector doesn't match them; the button landed in the left column until the selector included them.
+- **Long answers wrapped too early.** The empty slot for the correct/incorrect icon took space on every card. It now only exists once an answer is marked, and wrapped answers get a 1.2 line height.
+- **The tablet start screen sits 16px higher** in Figma than the other tablet screens, because its header has no subject badge. A `:has()` rule matches it.
 
-There are multiple places you can share your solution:
+### Known trade-offs
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Share on [X (formerly Twitter)](https://x.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in your post. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on [LinkedIn](https://www.linkedin.com/company/frontend-mentor/).
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+I kept the design's colours. Ratios measured against WCAG AA:
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+- White text on the hover purple of the submit button: 2.24:1.
+- White letter on the green (correct) chip: 1.86:1, and on the red (incorrect) chip: 3.48:1. The result is also shown by the border, the icon and the screen-reader announcement.
+- Red error text on the page: 3.22:1 (light) and 3.11:1 (dark). That passes as large text at 24px on tablet and desktop, but not at 18px on mobile.
+- The green check icon on white: 1.89:1.
+- The purple focus ring on the dark page: 2.21:1 (4.54:1 on the light page).
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### Continued development
 
-## Got feedback for us?
+- Tests for the DOM side (`main.ts` and `view.ts`), for example with Playwright, alongside the unit tests for the pure logic.
+- Test with a real screen reader (NVDA and VoiceOver), not only in scripted checks.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+### AI Collaboration
 
-**Have fun building!** 🚀
+I used [Claude Code](https://claude.com/claude-code) as a pair programmer:
+
+- I chose Sass and TypeScript and the dark theme bonus, keeping the design's look as the priority. Claude read the values and states from the Figma file, made the calls listed under "Decisions the design left open", and drafted the markup, Sass, TypeScript, tests and this README.
+- Scripted checks compared each screen with the Figma frames at three widths in both themes, played through a quiz with the keyboard alone in Chromium, Firefox and WebKit, and ran a sweep from 320px to 1920px with zoom, landscape phones and 200% text.
+
+## Author
+
+- Frontend Mentor - [@Avi-E-Koenig](https://www.frontendmentor.io/profile/Avi-E-Koenig)
+- GitHub - [@Avi-E-Koenig](https://github.com/Avi-E-Koenig)
