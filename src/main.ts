@@ -33,7 +33,7 @@ function showCurrentQuestion(current: QuizState): void {
 
 function handlePickSubject(event: MouseEvent): void {
   const button = event.currentTarget as HTMLButtonElement;
-  const quiz = quizzes.find((q) => q.title === button.dataset.subject);
+  const quiz = quizzes[Number(button.dataset.index)];
   if (!quiz) return;
 
   state = startQuiz(quiz);

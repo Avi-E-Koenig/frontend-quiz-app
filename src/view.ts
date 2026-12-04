@@ -58,18 +58,20 @@ export function showScreen(name: ScreenName): void {
   screenHeadings[name].focus();
 }
 
-// One button per quiz, from data.json; `onPick` gets the quiz title
+// One button per quiz, from data.json. data-index ties each button to its
+// quiz, so the click handler doesn't depend on the displayed title
 export function renderSubjects(
   quizzes: Quiz[],
   onPick: (event: MouseEvent) => void,
 ): void {
-  for (const quiz of quizzes) {
+  quizzes.forEach((quiz, index) => {
     const item = subjectTemplate.content.cloneNode(true) as DocumentFragment;
     const button = item.querySelector<HTMLButtonElement>("button")!;
+    button.dataset.index = String(index);
     fillSubject(button, quiz);
     button.addEventListener("click", onPick);
     subjectList.append(item);
-  }
+  });
 }
 
 export function showLoadError(): void {
