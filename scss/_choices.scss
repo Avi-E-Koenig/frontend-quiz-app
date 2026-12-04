@@ -42,9 +42,11 @@
   }
 }
 
+// 1.2 so long answers wrap legibly; the 40/56px chip still sets the card height
 .choice__text {
   flex: 1;
   min-width: 0;
+  line-height: 1.2;
   overflow-wrap: anywhere;
 }
 
