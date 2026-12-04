@@ -43,6 +43,7 @@
 }
 
 .choice__text {
+  flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -98,11 +99,15 @@
 
 // After submitting: the chosen option turns green or red, and the right
 // answer gets a check mark
+// Only takes space once there is an icon to show
+.option:not([data-result]) .option__result {
+  display: none;
+}
+
 .option__result {
   flex-shrink: 0;
   width: 32px;
   height: 32px;
-  margin-left: auto;
   background: no-repeat center / contain;
 
   @media (min-width: $tablet) {
