@@ -43,6 +43,8 @@ Users should be able to:
 
 ![Quiz app at desktop width: an Accessibility question answered wrongly, with the right answer marked](./screenshot.jpg)
 
+<img src="./screenshot-mobile-dark.jpg" alt="The same question on a 375px phone in the dark theme" width="375">
+
 ### Links
 
 - Solution URL: [Frontend quiz app on Frontend Mentor](https://www.frontendmentor.io/solutions/frontend-quiz-app-with-sass-typescript-native-radios-and-dark-mode-1dYiUPkkI9)
@@ -73,7 +75,7 @@ npm run build
 npm run serve
 ```
 
-`npm test` compiles the TypeScript and runs `tests/quiz.test.mjs`: 8 tests covering the real `data.json`, rejecting broken data, scoring right and wrong answers, ignoring a second submit, moving through to the end, and the theme choice. The deploy workflow runs them before publishing.
+`npm test` compiles the TypeScript and runs `tests/quiz.test.mjs`: 9 tests covering the real `data.json`, rejecting broken data (including a question without exactly four options, since the page has four answer cards), scoring right and wrong answers, ignoring a second submit, moving through to the end, and the theme choice. The deploy workflow runs them before publishing.
 
 `npm run build` compiles `scss/main.scss` to `build/css/main.css`, and `src/*.ts` to `build/js/*.js` with `tsc --target ES2022 --lib ES2022,DOM,DOM.Iterable --outDir build/js` (the same settings as `tsconfig.json`).
 
@@ -113,7 +115,7 @@ function handleQuestionSubmit(event: SubmitEvent): void {
 }
 ```
 
-**Focus follows the screen.** When the screen changes, focus moves to its heading (`tabindex="-1"`), so a screen reader reads the new question and keyboard users continue from there. A visually hidden `role="status"` line announces "Correct!" or "Incorrect. The answer is …", since colour and icons alone don't say it.
+**Focus follows the screen.** When the screen changes, focus moves to its heading (`tabindex="-1"`), so a screen reader reads the new question and keyboard users continue from there. A visually hidden `role="status"` line announces "Correct!" or "Incorrect. The answer is …", since colour and icons alone don't say it, and then "You scored 8 out of 10." on the score screen.
 
 **Two themes without a flash.** The colours that change are custom properties. Dark applies when the switch says so, or when the system prefers dark and the user hasn't chosen light:
 
