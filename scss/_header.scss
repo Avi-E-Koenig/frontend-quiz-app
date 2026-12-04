@@ -1,0 +1,152 @@
+@use "tokens" as *;
+
+// Mobile insets in px, so 200% text doesn't squeeze the column
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px; // 72px tall with or without the subject badge
+  box-sizing: content-box;
+  padding: 16px 24px;
+
+  @media (min-width: $tablet) {
+    min-height: 56px;
+    padding: 40px 64px 0;
+  }
+
+  // Tablet start menu: Figma puts the content 16px higher without the badge
+  &:has(.header__subject[hidden]) {
+    @media (min-width: $tablet) and (max-width: $desktop - 0.001em) {
+      min-height: 40px;
+    }
+  }
+
+  @media (min-width: $desktop) {
+    width: min(100% - 128px, 1160px);
+    margin-inline: auto;
+    padding: 83px 0 0;
+  }
+}
+
+// Subject badge: header, score card
+.subject {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 1.125rem;
+  line-height: 1;
+
+  @media (min-width: $tablet) {
+    gap: 24px;
+    font-size: 1.75rem;
+  }
+}
+
+.subject__icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+
+  img {
+    width: 28px;
+    height: 28px;
+  }
+
+  @media (min-width: $tablet) {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+
+    img {
+      width: 40px;
+      height: 40px;
+    }
+  }
+
+  [data-subject="HTML"] & {
+    background-color: $orange-50;
+  }
+
+  [data-subject="CSS"] & {
+    background-color: $green-100;
+  }
+
+  [data-subject="JavaScript"] & {
+    background-color: $blue-50;
+  }
+
+  [data-subject="Accessibility"] & {
+    background-color: $purple-100;
+  }
+}
+
+.theme {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  color: var(--muted);
+
+  @media (min-width: $tablet) {
+    gap: 16px;
+  }
+}
+
+.theme__icon {
+  width: 16px;
+  height: 16px;
+
+  @media (min-width: $tablet) {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+// Native checkbox drawn as the Figma switch (32×20 mobile, 48×28 tablet+)
+.theme__switch {
+  --knob: 12px;
+
+  flex-shrink: 0;
+  appearance: none;
+  position: relative;
+  width: 32px;
+  height: 20px;
+  border-radius: 999px;
+  background-color: $purple-600;
+  cursor: pointer;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: var(--knob);
+    height: var(--knob);
+    border-radius: 50%;
+    background-color: $white;
+  }
+
+  &:checked::before {
+    translate: 12px;
+  }
+
+  @media (min-width: $tablet) {
+    --knob: 20px;
+
+    width: 48px;
+    height: 28px;
+
+    &:checked::before {
+      translate: 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      transition: translate 0.2s ease;
+    }
+  }
+}

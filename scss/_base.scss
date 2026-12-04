@@ -1,0 +1,106 @@
+@use "tokens" as *;
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Rubik";
+  src: url("../../assets/fonts/Rubik-Italic-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+img,
+svg {
+  display: block;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1 {
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+// An empty marker keeps list semantics in Safari, unlike `list-style: none`
+ul {
+  padding: 0;
+  list-style: "";
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  font-family: $font;
+  font-weight: $medium;
+  line-height: 1;
+  color: var(--text);
+  background: var(--page) var(--pattern-mobile) no-repeat left top / 100% auto;
+
+  @media (min-width: $tablet) {
+    background-image: var(--pattern-tablet);
+    background-size: auto;
+  }
+
+  @media (min-width: $desktop) {
+    background-image: var(--pattern-desktop);
+    background-position: center;
+    background-size: cover;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid $purple-600;
+  outline-offset: 3px;
+}
+
+// Headings that only take focus when the screen changes
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

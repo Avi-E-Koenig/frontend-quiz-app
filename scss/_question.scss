@@ -1,0 +1,88 @@
+@use "tokens" as *;
+
+// Mobile: 40px to the options, 16px between options, button and error.
+// Tablet: 40px, then 32px. Desktop: options beside the question
+.question {
+  gap: 16px;
+
+  @media (min-width: $tablet) {
+    gap: 32px;
+  }
+
+  @media (min-width: $desktop) {
+    align-items: stretch;
+    column-gap: min(128px, 9vw);
+  }
+}
+
+.question__answers {
+  display: contents;
+}
+
+.question .choices {
+  margin-top: 24px;
+
+  @media (min-width: $tablet) {
+    margin-top: 8px;
+  }
+
+  @media (min-width: $desktop) {
+    margin-top: 0;
+    align-self: start;
+  }
+}
+
+.question .button,
+.question .error {
+  @media (min-width: $desktop) {
+    align-self: start;
+  }
+}
+
+.question__text {
+  margin-top: 16px;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+
+  @media (min-width: $tablet) {
+    margin-top: 24px;
+    font-size: 2.25rem;
+  }
+}
+
+// Native <progress>: 16px track with a 4px inset, 8px purple bar
+.question__progress {
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  margin-top: 24px;
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background-color: var(--surface);
+
+  &::-webkit-progress-bar {
+    border-radius: 999px;
+    background-color: transparent;
+  }
+
+  &::-webkit-progress-value {
+    border-radius: 104px;
+    background-color: $purple-600;
+  }
+
+  &::-moz-progress-bar {
+    border-radius: 104px;
+    background-color: $purple-600;
+  }
+
+  @media (min-width: $tablet) {
+    margin-top: 40px;
+  }
+
+  // Bottom of the bar lines up with the last option
+  @media (min-width: $desktop) {
+    margin-top: auto;
+  }
+}

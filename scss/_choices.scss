@@ -1,0 +1,145 @@
+@use "tokens" as *;
+
+// Card buttons: subjects on the menu, answer options on the question screen
+.choices {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: $tablet) {
+    gap: 24px;
+  }
+
+  @media (min-width: $desktop) {
+    gap: 16px;
+  }
+}
+
+// Padding leaves room for the 3px state border: 72 / 88 / 104px tall
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 13px;
+  border: 3px solid transparent;
+  border-radius: 12px;
+  font-size: 1.125rem;
+  font-weight: $medium;
+  line-height: 1;
+  text-align: left;
+  color: var(--text);
+  background-color: var(--surface);
+  box-shadow: 0 16px 40px var(--shadow);
+
+  @media (min-width: $tablet) {
+    gap: 32px;
+    border-radius: 24px;
+    font-size: 1.75rem;
+  }
+
+  @media (min-width: $desktop) {
+    padding: 21px;
+  }
+}
+
+.choice__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+// Letter chip A–D
+.choice__badge {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  color: $grey-500;
+  background-color: $grey-50;
+
+  @media (min-width: $tablet) {
+    width: 56px;
+    height: 56px;
+    border-radius: 8px;
+  }
+}
+
+// The radio stays in the accessibility tree; the card shows its state
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option__input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid $purple-600;
+  outline-offset: 3px;
+}
+
+// Hover & active (Figma component): purple border and chip. The design has
+// no hover for subjects, so they reuse the border
+.subject-button:hover,
+.question:not([data-answered]) .option:hover,
+.option:has(:checked) {
+  border-color: $purple-600;
+}
+
+.question:not([data-answered]) .option:hover .choice__badge,
+.option:has(:checked) .choice__badge {
+  color: $white;
+  background-color: $purple-600;
+}
+
+// After submitting: the chosen option turns green or red, and the right
+// answer gets a check mark
+.option__result {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  background: no-repeat center / contain;
+
+  @media (min-width: $tablet) {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+.option[data-result="correct"] {
+  border-color: $green-500;
+
+  .choice__badge {
+    color: $white;
+    background-color: $green-500;
+  }
+}
+
+.option[data-result="incorrect"] {
+  border-color: $red-500;
+
+  .choice__badge {
+    color: $white;
+    background-color: $red-500;
+  }
+}
+
+.option[data-result="correct"],
+.option[data-result="answer"] {
+  .option__result {
+    background-image: url("../../assets/images/icon-correct.svg");
+  }
+}
+
+.option[data-result="incorrect"] .option__result {
+  background-image: url("../../assets/images/icon-incorrect.svg");
+}
+
+.question[data-answered] .option {
+  cursor: default;
+}

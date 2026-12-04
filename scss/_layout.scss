@@ -1,0 +1,85 @@
+@use "tokens" as *;
+
+// One column on mobile and tablet; two on desktop (465px | 128px | 564px at 1440)
+.quiz {
+  width: min(100% - 48px, 640px);
+  margin: 32px auto 0;
+
+  @media (min-width: $tablet) {
+    width: min(100% - 128px, 640px);
+    margin-top: 49px;
+  }
+
+  @media (min-width: $desktop) {
+    width: min(100% - 128px, 1160px);
+    margin-top: 85px;
+  }
+}
+
+.screen {
+  display: grid;
+  gap: 40px;
+
+  @media (min-width: $tablet) {
+    gap: 64px;
+  }
+
+  @media (min-width: $desktop) {
+    grid-template-columns: minmax(0, 465fr) minmax(0, 564fr);
+    align-items: start;
+    column-gap: min(128px, 9vw);
+    row-gap: 32px;
+  }
+}
+
+.screen__intro {
+  display: flex;
+  flex-direction: column;
+}
+
+// Italic helper line: "Pick a subject", "Question 6 of 10"
+.screen__hint {
+  font-size: 0.875rem;
+  font-style: italic;
+  font-weight: $regular;
+  line-height: 1.5;
+  color: var(--muted);
+
+  @media (min-width: $tablet) {
+    font-size: 1.25rem;
+  }
+}
+
+// Start menu
+.menu__title {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: min(2.5rem, 11vw);
+  font-weight: $light;
+  line-height: 1;
+
+  @media (min-width: $tablet) {
+    font-size: 4rem;
+  }
+}
+
+.menu__name {
+  font-weight: $medium;
+}
+
+.menu .screen__hint {
+  margin-top: 16px;
+
+  @media (min-width: $desktop) {
+    margin-top: 48px;
+  }
+}
+
+// Desktop: everything after the intro goes in the right-hand column
+.screen > :not(.screen__intro),
+.question__answers > * {
+  @media (min-width: $desktop) {
+    grid-column: 2;
+  }
+}

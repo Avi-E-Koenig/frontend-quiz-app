@@ -1,0 +1,41 @@
+@use "tokens" as *;
+
+// Colours that change with the theme. Dark applies when the switch says so,
+// or when the system prefers dark and the user hasn't picked light
+@mixin light {
+  color-scheme: light;
+  --page: #{$grey-50};
+  --surface: #{$white};
+  --text: #{$blue-900};
+  --muted: #{$grey-500};
+  --shadow: rgb(143 160 193 / 14%);
+  --pattern-mobile: url("../../assets/images/pattern-background-mobile-light.svg");
+  --pattern-tablet: url("../../assets/images/pattern-background-tablet-light.svg");
+  --pattern-desktop: url("../../assets/images/pattern-background-desktop-light.svg");
+}
+
+@mixin dark {
+  color-scheme: dark;
+  --page: #{$blue-900};
+  --surface: #{$blue-850};
+  --text: #{$white};
+  --muted: #{$blue-300};
+  --shadow: rgb(49 62 81 / 14%);
+  --pattern-mobile: url("../../assets/images/pattern-background-mobile-dark.svg");
+  --pattern-tablet: url("../../assets/images/pattern-background-tablet-dark.svg");
+  --pattern-desktop: url("../../assets/images/pattern-background-desktop-dark.svg");
+}
+
+:root {
+  @include light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    @include dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  @include dark;
+}
