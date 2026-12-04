@@ -1,48 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Quiz app with HTML, CSS, JavaScript and Accessibility questions, answer feedback, a final score and a light/dark theme. A Frontend Mentor challenge solution."
+    />
 
-  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
-  
-  <title>Frontend Mentor | Frontend quiz app</title>
-</head>
-<body>
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/Rubik-VariableFont_wght.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./build/css/main.css" />
+    <script type="module" src="./build/js/main.js"></script>
 
-  <!-- Quiz menu start -->
+    <title>Frontend Mentor | Frontend quiz app</title>
+  </head>
+  <body>
+    <header class="header">
+      <!-- Shown on the question and score screens -->
+      <p class="subject header__subject" id="header-subject" hidden>
+        <span class="subject__icon"
+          ><img src="./assets/images/icon-html.svg" alt=""
+        /></span>
+        <span class="subject__name"></span>
+      </p>
 
-  Welcome to the Frontend Quiz!
-  Pick a subject to get started.
+      <label class="theme">
+        <svg
+          class="theme__icon"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            fill="currentColor"
+            d="M12 1.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 1 1-1.5 0v-1.5A.75.75 0 0 1 12 1.5Zm0 15a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0-1.5a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm9.75-2.25a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 1 0 0 1.5h1.5ZM12 19.5a.75.75 0 0 1 .75.75v1.5a.75.75 0 1 1-1.5 0v-1.5a.75.75 0 0 1 .75-.75Zm-8.25-6.75a.75.75 0 1 0 0-1.5h-1.5a.75.75 0 1 0 0 1.5h1.5Zm.969-8.031a.75.75 0 0 1 1.062 0l1.5 1.5a.751.751 0 0 1-1.062 1.062l-1.5-1.5a.75.75 0 0 1 0-1.062Zm1.062 14.562a.75.75 0 1 1-1.062-1.06l1.5-1.5a.75.75 0 1 1 1.062 1.06l-1.5 1.5Zm13.5-14.562a.75.75 0 0 0-1.062 0l-1.5 1.5a.751.751 0 0 0 1.062 1.062l1.5-1.5a.75.75 0 0 0 0-1.062Zm-1.062 14.562a.75.75 0 0 0 1.062-1.06l-1.5-1.5a.75.75 0 0 0-1.062 1.06l1.5 1.5Z"
+          />
+        </svg>
+        <input
+          class="theme__switch"
+          id="theme-switch"
+          type="checkbox"
+          role="switch"
+        />
+        <span class="visually-hidden">Dark theme</span>
+        <svg
+          class="theme__icon"
+          width="24"
+          height="24"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            fill="currentColor"
+            d="M11.775 4.522A7.5 7.5 0 1 1 4.898 16.09c2.104-.57 4.974-1.953 6.24-5.326.828-2.211.876-4.408.637-6.241ZM20.184 12a8.997 8.997 0 0 0-9.315-8.994.75.75 0 0 0-.713.888c.345 1.821.42 4.092-.424 6.342-1.2 3.201-4.203 4.26-6.115 4.606a.75.75 0 0 0-.542 1.066A9 9 0 0 0 20.184 12Z"
+          />
+        </svg>
+      </label>
+    </header>
 
-  HTML
-  CSS
-  JavaScript
-  Accessibility
+    <main class="quiz">
+      <!-- Quiz menu -->
+      <section class="screen menu" id="menu" aria-labelledby="menu-title">
+        <div class="screen__intro">
+          <h1 class="menu__title" id="menu-title" tabindex="-1">
+            <span class="menu__welcome">Welcome to the</span>
+            <span class="menu__name">Frontend Quiz!</span>
+          </h1>
+          <p class="screen__hint">Pick a subject to get started.</p>
+        </div>
 
-  <!-- Quiz menu end -->
+        <!-- Filled from data.json -->
+        <ul class="choices" id="subject-list"></ul>
+        <p class="error" id="load-error" role="alert" hidden>
+          The quizzes could not be loaded. Please refresh the page to try again.
+        </p>
+      </section>
 
-  <!-- Quiz question start -->
+      <!-- Quiz question -->
+      <form class="screen question" id="question" novalidate hidden>
+        <div class="screen__intro question__intro">
+          <p class="screen__hint" id="question-count">Question 1 of 10</p>
+          <h1 class="question__text" id="question-text" tabindex="-1">
+            Question
+          </h1>
+          <progress
+            class="question__progress"
+            id="question-progress"
+            max="10"
+            value="1"
+            aria-label="Quiz progress"
+          ></progress>
+        </div>
 
-  Question <!-- number --> of 10
+        <div class="question__answers">
+          <fieldset class="choices" aria-describedby="answer-error">
+            <legend class="visually-hidden">Choose your answer</legend>
+            <!-- Four options in every question; text is set with textContent
+                 because answers contain markup such as <html> -->
+            <label class="choice option">
+              <input class="option__input" type="radio" name="answer" />
+              <span class="choice__badge" aria-hidden="true">A</span>
+              <span class="choice__text option__text"></span>
+              <span class="option__result" aria-hidden="true"></span>
+            </label>
+            <label class="choice option">
+              <input class="option__input" type="radio" name="answer" />
+              <span class="choice__badge" aria-hidden="true">B</span>
+              <span class="choice__text option__text"></span>
+              <span class="option__result" aria-hidden="true"></span>
+            </label>
+            <label class="choice option">
+              <input class="option__input" type="radio" name="answer" />
+              <span class="choice__badge" aria-hidden="true">C</span>
+              <span class="choice__text option__text"></span>
+              <span class="option__result" aria-hidden="true"></span>
+            </label>
+            <label class="choice option">
+              <input class="option__input" type="radio" name="answer" />
+              <span class="choice__badge" aria-hidden="true">D</span>
+              <span class="choice__text option__text"></span>
+              <span class="option__result" aria-hidden="true"></span>
+            </label>
+          </fieldset>
 
-  A
-  B
-  C
-  D
+          <button class="button" id="question-button" type="submit">
+            Submit Answer
+          </button>
 
-  Submit answer
+          <p class="error" id="answer-error" aria-live="polite">
+            <span class="error__message" hidden>Please select an answer</span>
+          </p>
+        </div>
+      </form>
 
-  <!-- Quiz question end -->
+      <!-- Quiz completed -->
+      <section
+        class="screen score"
+        id="score"
+        aria-labelledby="score-title"
+        hidden
+      >
+        <h1 class="screen__intro score__title" id="score-title" tabindex="-1">
+          <span class="score__completed">Quiz completed</span>
+          <span class="score__scored">You scored...</span>
+        </h1>
 
-  <!-- Quiz completed start -->
+        <div class="score__result">
+          <div class="score__card">
+            <p class="subject score__subject" id="score-subject">
+              <span class="subject__icon"
+                ><img src="./assets/images/icon-html.svg" alt=""
+              /></span>
+              <span class="subject__name"></span>
+            </p>
+            <p class="score__total">
+              <span class="score__number" id="score-number">0</span>
+              <span class="score__out-of">out of 10</span>
+            </p>
+          </div>
+          <button class="button" id="play-again" type="button">
+            Play Again
+          </button>
+        </div>
+      </section>
 
-  Quiz completed
-  You scored...
+      <!-- Announces answer feedback to screen readers -->
+      <p class="visually-hidden" id="status" role="status"></p>
+    </main>
 
-  <!-- score --> out of 10
+    <template id="subject-template">
+      <li>
+        <button class="choice subject-button" type="button">
+          <span class="subject__icon"
+            ><img src="./assets/images/icon-html.svg" alt=""
+          /></span>
+          <span class="choice__text subject__name">Subject</span>
+        </button>
+      </li>
+    </template>
 
-  <!-- Quiz completed end -->
-
-</body>
+    <footer class="attribution">
+      <p>
+        Challenge by
+        <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a
+        >. Coded by <a href="https://github.com/Avi-E-Koenig">Avi Koenig</a>.
+      </p>
+    </footer>
+  </body>
 </html>
