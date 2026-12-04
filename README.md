@@ -45,7 +45,7 @@ Users should be able to:
 
 ### Links
 
-- Solution URL: [My Frontend Mentor solutions](https://www.frontendmentor.io/profile/Avi-E-Koenig?tab=solutions)
+- Solution URL: [Frontend quiz app on Frontend Mentor](https://www.frontendmentor.io/solutions/frontend-quiz-app-with-sass-typescript-native-radios-and-dark-mode-1dYiUPkkI9)
 - Repository URL: [github.com/Avi-E-Koenig/frontend-quiz-app](https://github.com/Avi-E-Koenig/frontend-quiz-app)
 - Live Site URL: [avi-e-koenig.github.io/frontend-quiz-app](https://avi-e-koenig.github.io/frontend-quiz-app/)
 
