@@ -62,8 +62,10 @@ function handleNext(current: QuizState): void {
   view.announce("");
 
   if (state.phase === "complete") {
-    view.showScore(state.score, state.quiz.questions.length);
+    const total = state.quiz.questions.length;
+    view.showScore(state.score, total);
     view.showScreen("score");
+    view.announce(`You scored ${state.score} out of ${total}.`);
     return;
   }
   showCurrentQuestion(state);
