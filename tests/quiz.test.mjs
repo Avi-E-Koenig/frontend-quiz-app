@@ -16,8 +16,8 @@ const quiz = {
   title: "Test",
   icon: "./icon.svg",
   questions: [
-    { question: "One?", options: ["a", "b"], answer: "a" },
-    { question: "Two?", options: ["c", "d"], answer: "d" },
+    { question: "One?", options: ["a", "b", "c", "d"], answer: "a" },
+    { question: "Two?", options: ["e", "f", "g", "h"], answer: "h" },
   ],
 };
 
@@ -38,6 +38,15 @@ test("rejects data with a missing or broken quiz list", () => {
   const badAnswer = structuredClone(quiz);
   badAnswer.questions[0].answer = "not an option";
   assert.throws(() => parseQuizzes({ quizzes: [badAnswer] }));
+});
+
+test("rejects a question without exactly four options", () => {
+  const three = structuredClone(quiz);
+  three.questions[0].options.pop();
+  assert.throws(() => parseQuizzes({ quizzes: [three] }));
+  const five = structuredClone(quiz);
+  five.questions[0].options.push("e");
+  assert.throws(() => parseQuizzes({ quizzes: [five] }));
 });
 
 test("starts at the first question with no score", () => {
@@ -70,7 +79,7 @@ test("moves through the questions, then completes", () => {
   let state = nextQuestion(submitAnswer(startQuiz(quiz), "a"));
   assert.equal(state.index, 1);
   assert.equal(isLastQuestion(state), true);
-  state = nextQuestion(submitAnswer(state, "d"));
+  state = nextQuestion(submitAnswer(state, "h"));
   assert.equal(state.phase, "complete");
   assert.equal(state.score, 2);
 });

@@ -23,13 +23,16 @@ export interface QuizState {
 
 const isString = (value: unknown): value is string => typeof value === "string";
 
+// The page has four answer cards (A–D), so every question needs exactly four
+export const OPTIONS_PER_QUESTION = 4;
+
 function isQuestion(value: unknown): value is Question {
   if (typeof value !== "object" || value === null) return false;
   const { question, options, answer } = value as Record<string, unknown>;
   return (
     isString(question) &&
     Array.isArray(options) &&
-    options.length > 0 &&
+    options.length === OPTIONS_PER_QUESTION &&
     options.every(isString) &&
     isString(answer) &&
     options.includes(answer)
